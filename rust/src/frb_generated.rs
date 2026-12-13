@@ -38,7 +38,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
                     default_rust_auto_opaque = RustAutoOpaqueNom,
                 );
                 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-                pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -988816805;
+                pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -660914220;
             
 
 // Section: executor
@@ -189,6 +189,12 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
                 FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "ffi_bolt_11_payment_receive_variable_amount_via_jit_channel_unsafe", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { let api_that = that.cst_decode();let api_description = description.cst_decode();let api_expiry_secs = expiry_secs.cst_decode();let api_max_proportional_lsp_fee_limit_ppm_msat = max_proportional_lsp_fee_limit_ppm_msat.cst_decode(); move |context|  {
                     transform_result_dco::<_, _, crate::utils::error::FfiNodeError>((move ||  {
                          let output_ok = crate::api::bolt11::FfiBolt11Payment::receive_variable_amount_via_jit_channel_unsafe(&api_that, api_description, api_expiry_secs, api_max_proportional_lsp_fee_limit_ppm_msat)?;   Ok(output_ok)
+                    })())
+                } })
+            }fn wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe_impl(port_: flutter_rust_bridge::for_generated::MessagePort,that: impl CstDecode<crate::api::bolt11::FfiBolt11Payment>,amount_msat: impl CstDecode<u64>,description: impl CstDecode<String>,expiry_secs: impl CstDecode<u32>,hold_scid: impl CstDecode<u64>,lsp_node_id: impl CstDecode<crate::api::types::PublicKey>,cltv_delta: impl CstDecode<u16>,fee_base_msat: impl CstDecode<u32>,fee_prop_millionths: impl CstDecode<u32>)  {
+                FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::DcoCodec,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "ffi_bolt_11_payment_receive_via_hold_scid_unsafe", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { let api_that = that.cst_decode();let api_amount_msat = amount_msat.cst_decode();let api_description = description.cst_decode();let api_expiry_secs = expiry_secs.cst_decode();let api_hold_scid = hold_scid.cst_decode();let api_lsp_node_id = lsp_node_id.cst_decode();let api_cltv_delta = cltv_delta.cst_decode();let api_fee_base_msat = fee_base_msat.cst_decode();let api_fee_prop_millionths = fee_prop_millionths.cst_decode(); move |context|  {
+                    transform_result_dco::<_, _, crate::utils::error::FfiNodeError>((move ||  {
+                         let output_ok = crate::api::bolt11::FfiBolt11Payment::receive_via_hold_scid_unsafe(&api_that, api_amount_msat, api_description, api_expiry_secs, api_hold_scid, api_lsp_node_id, api_cltv_delta, api_fee_base_msat, api_fee_prop_millionths)?;   Ok(output_ok)
                     })())
                 } })
             }fn wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_jit_channel_unsafe_impl(port_: flutter_rust_bridge::for_generated::MessagePort,that: impl CstDecode<crate::api::bolt11::FfiBolt11Payment>,amount_msat: impl CstDecode<u64>,description: impl CstDecode<String>,expiry_secs: impl CstDecode<u32>,max_total_lsp_fee_limit_msat: impl CstDecode<Option<u64>>)  {
@@ -7121,6 +7127,12 @@ max_channel_saturation_power_of_half: core::ptr::null_mut(), }
                 #[unsafe(no_mangle)]
                 pub extern "C" fn frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_variable_amount_via_jit_channel_unsafe(port_: i64, that: *mut wire_cst_ffi_bolt_11_payment, description: *mut wire_cst_list_prim_u_8_strict, expiry_secs: u32, max_proportional_lsp_fee_limit_ppm_msat: *mut u64)  {
                     wire__crate__api__bolt11__ffi_bolt_11_payment_receive_variable_amount_via_jit_channel_unsafe_impl(port_, that, description, expiry_secs, max_proportional_lsp_fee_limit_ppm_msat)
+                }
+            
+
+                #[unsafe(no_mangle)]
+                pub extern "C" fn frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe(port_: i64, that: *mut wire_cst_ffi_bolt_11_payment, amount_msat: u64, description: *mut wire_cst_list_prim_u_8_strict, expiry_secs: u32, hold_scid: u64, lsp_node_id: *mut wire_cst_public_key, cltv_delta: u16, fee_base_msat: u32, fee_prop_millionths: u32)  {
+                    wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe_impl(port_, that, amount_msat, description, expiry_secs, hold_scid, lsp_node_id, cltv_delta, fee_base_msat, fee_prop_millionths)
                 }
             
 

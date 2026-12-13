@@ -991,6 +991,17 @@ void frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_varia
                                                                                                                   uint32_t expiry_secs,
                                                                                                                   uint64_t *max_proportional_lsp_fee_limit_ppm_msat);
 
+void frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe(int64_t port_,
+                                                                                                struct wire_cst_ffi_bolt_11_payment *that,
+                                                                                                uint64_t amount_msat,
+                                                                                                struct wire_cst_list_prim_u_8_strict *description,
+                                                                                                uint32_t expiry_secs,
+                                                                                                uint64_t hold_scid,
+                                                                                                struct wire_cst_public_key *lsp_node_id,
+                                                                                                uint16_t cltv_delta,
+                                                                                                uint32_t fee_base_msat,
+                                                                                                uint32_t fee_prop_millionths);
+
 void frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_jit_channel_unsafe(int64_t port_,
                                                                                                   struct wire_cst_ffi_bolt_11_payment *that,
                                                                                                   uint64_t amount_msat,
@@ -1548,6 +1559,7 @@ static int64_t dummy_method_to_enforce_bundling(void) {
     dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_variable_amount_for_hash_unsafe);
     dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_variable_amount_unsafe);
     dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_variable_amount_via_jit_channel_unsafe);
+    dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe);
     dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_jit_channel_unsafe);
     dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_send_probes_unsafe);
     dummy_var ^= ((int64_t) (void*) frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_send_probes_using_amount_unsafe);

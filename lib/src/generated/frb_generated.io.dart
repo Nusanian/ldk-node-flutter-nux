@@ -5813,6 +5813,66 @@ class coreWire implements BaseWire {
               )>();
 
   void
+      wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe(
+    int port_,
+    ffi.Pointer<wire_cst_ffi_bolt_11_payment> that,
+    int amount_msat,
+    ffi.Pointer<wire_cst_list_prim_u_8_strict> description,
+    int expiry_secs,
+    int hold_scid,
+    ffi.Pointer<wire_cst_public_key> lsp_node_id,
+    int cltv_delta,
+    int fee_base_msat,
+    int fee_prop_millionths,
+  ) {
+    return _wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe(
+      port_,
+      that,
+      amount_msat,
+      description,
+      expiry_secs,
+      hold_scid,
+      lsp_node_id,
+      cltv_delta,
+      fee_base_msat,
+      fee_prop_millionths,
+    );
+  }
+
+  late final _wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafePtr =
+      _lookup<
+          ffi.NativeFunction<
+              ffi.Void Function(
+                ffi.Int64,
+                ffi.Pointer<wire_cst_ffi_bolt_11_payment>,
+                ffi.Uint64,
+                ffi.Pointer<wire_cst_list_prim_u_8_strict>,
+                ffi.Uint32,
+                ffi.Uint64,
+                ffi.Pointer<wire_cst_public_key>,
+                ffi.Uint16,
+                ffi.Uint32,
+                ffi.Uint32,
+              )>>(
+    'frbgen_ldk_node_wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe',
+  );
+  late final _wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe =
+      _wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafePtr
+          .asFunction<
+              void Function(
+                int,
+                ffi.Pointer<wire_cst_ffi_bolt_11_payment>,
+                int,
+                ffi.Pointer<wire_cst_list_prim_u_8_strict>,
+                int,
+                int,
+                ffi.Pointer<wire_cst_public_key>,
+                int,
+                int,
+                int,
+              )>();
+
+  void
       wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_jit_channel_unsafe(
     int port_,
     ffi.Pointer<wire_cst_ffi_bolt_11_payment> that,

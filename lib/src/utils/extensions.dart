@@ -272,6 +272,36 @@ extension Bolt11PaymentExtensions on bolt11.FfiBolt11Payment {
     }
   }
 
+  /// Invoice tahan hold-SCID (Fase 1): seperti [receive], tapi invoice
+  /// membawa route hint ke hold-SCID LSP sehingga pembayaran ditahan LSP
+  /// bila penerima offline. Tanpa channel baru, tanpa potongan fee JIT.
+  Future<bolt11.Bolt11Invoice> receiveViaHoldScidUnsafe({
+    required BigInt amountMsat,
+    required String description,
+    required int expirySecs,
+    required BigInt holdScid,
+    required types.PublicKey lspNodeId,
+    required int cltvDelta,
+    required int feeBaseMsat,
+    required int feePropMillionths,
+  }) async {
+    try {
+      await Frb.verifyInit();
+      return await receiveViaHoldScidUnsafe(
+        amountMsat: amountMsat,
+        description: description,
+        expirySecs: expirySecs,
+        holdScid: holdScid,
+        lspNodeId: lspNodeId,
+        cltvDelta: cltvDelta,
+        feeBaseMsat: feeBaseMsat,
+        feePropMillionths: feePropMillionths,
+      );
+    } on error.FfiNodeError catch (e) {
+      throw mapFfiNodeError(e);
+    }
+  }
+
   /// Send a payment given an invoice.
   Future<types.PaymentId> send({
     required bolt11.Bolt11Invoice invoice,

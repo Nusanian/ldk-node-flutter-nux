@@ -77,7 +77,7 @@ class core extends BaseEntrypoint<coreApi, coreApiImpl, coreWire> {
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -988816805;
+  int get rustContentHash => -660914220;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -174,6 +174,17 @@ abstract class coreApi extends BaseApi {
           required String description,
           required int expirySecs,
           BigInt? maxProportionalLspFeeLimitPpmMsat});
+
+  Future<Bolt11Invoice> crateApiBolt11FfiBolt11PaymentReceiveViaHoldScidUnsafe(
+      {required FfiBolt11Payment that,
+      required BigInt amountMsat,
+      required String description,
+      required int expirySecs,
+      required BigInt holdScid,
+      required PublicKey lspNodeId,
+      required int cltvDelta,
+      required int feeBaseMsat,
+      required int feePropMillionths});
 
   Future<Bolt11Invoice>
       crateApiBolt11FfiBolt11PaymentReceiveViaJitChannelUnsafe(
@@ -1149,6 +1160,70 @@ class coreApiImpl extends coreApiImplPlatform implements coreApi {
               "description",
               "expirySecs",
               "maxProportionalLspFeeLimitPpmMsat"
+            ],
+          );
+
+  @override
+  Future<Bolt11Invoice> crateApiBolt11FfiBolt11PaymentReceiveViaHoldScidUnsafe(
+      {required FfiBolt11Payment that,
+      required BigInt amountMsat,
+      required String description,
+      required int expirySecs,
+      required BigInt holdScid,
+      required PublicKey lspNodeId,
+      required int cltvDelta,
+      required int feeBaseMsat,
+      required int feePropMillionths}) {
+    return handler.executeNormal(NormalTask(
+      callFfi: (port_) {
+        var arg0 = cst_encode_box_autoadd_ffi_bolt_11_payment(that);
+        var arg1 = cst_encode_u_64(amountMsat);
+        var arg2 = cst_encode_String(description);
+        var arg3 = cst_encode_u_32(expirySecs);
+        var arg4 = cst_encode_u_64(holdScid);
+        var arg5 = cst_encode_box_autoadd_public_key(lspNodeId);
+        var arg6 = cst_encode_u_16(cltvDelta);
+        var arg7 = cst_encode_u_32(feeBaseMsat);
+        var arg8 = cst_encode_u_32(feePropMillionths);
+        return wire
+            .wire__crate__api__bolt11__ffi_bolt_11_payment_receive_via_hold_scid_unsafe(
+                port_, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+      },
+      codec: DcoCodec(
+        decodeSuccessData: dco_decode_bolt_11_invoice,
+        decodeErrorData: dco_decode_ffi_node_error,
+      ),
+      constMeta:
+          kCrateApiBolt11FfiBolt11PaymentReceiveViaHoldScidUnsafeConstMeta,
+      argValues: [
+        that,
+        amountMsat,
+        description,
+        expirySecs,
+        holdScid,
+        lspNodeId,
+        cltvDelta,
+        feeBaseMsat,
+        feePropMillionths
+      ],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta
+      get kCrateApiBolt11FfiBolt11PaymentReceiveViaHoldScidUnsafeConstMeta =>
+          const TaskConstMeta(
+            debugName: "ffi_bolt_11_payment_receive_via_hold_scid_unsafe",
+            argNames: [
+              "that",
+              "amountMsat",
+              "description",
+              "expirySecs",
+              "holdScid",
+              "lspNodeId",
+              "cltvDelta",
+              "feeBaseMsat",
+              "feePropMillionths"
             ],
           );
 

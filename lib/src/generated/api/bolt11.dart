@@ -103,6 +103,32 @@ class FfiBolt11Payment {
               maxProportionalLspFeeLimitPpmMsat:
                   maxProportionalLspFeeLimitPpmMsat);
 
+  /// Invoice tahan hold-SCID (Fase 1): seperti `receive_unsafe`, tapi
+  /// invoice membawa private route hint ke hold-SCID LSP dengan
+  /// `min_final_cltv_expiry_delta` = `cltv_delta`, sehingga LSP mencegat
+  /// HTLC dan menahannya bila penerima offline. Tidak membuka channel
+  /// baru dan tidak ada potongan fee JIT; `fee_base_msat` /
+  /// `fee_prop_millionths` adalah fee hint channel nyata LSP→penerima.
+  Future<Bolt11Invoice> receiveViaHoldScidUnsafe(
+          {required BigInt amountMsat,
+          required String description,
+          required int expirySecs,
+          required BigInt holdScid,
+          required PublicKey lspNodeId,
+          required int cltvDelta,
+          required int feeBaseMsat,
+          required int feePropMillionths}) =>
+      core.instance.api.crateApiBolt11FfiBolt11PaymentReceiveViaHoldScidUnsafe(
+          that: this,
+          amountMsat: amountMsat,
+          description: description,
+          expirySecs: expirySecs,
+          holdScid: holdScid,
+          lspNodeId: lspNodeId,
+          cltvDelta: cltvDelta,
+          feeBaseMsat: feeBaseMsat,
+          feePropMillionths: feePropMillionths);
+
   Future<Bolt11Invoice> receiveViaJitChannelUnsafe(
           {required BigInt amountMsat,
           required String description,
